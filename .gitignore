@@ -35,3 +35,7 @@ wheels/
 # Audio files
 *.mp3
 *.wav
+
+# Logs
+*.log
+
