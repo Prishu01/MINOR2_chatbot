@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sistec-chatbot-rag
+    plan: free
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --timeout 120
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false # Set this sensitive key in the Render dashboard
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: ENABLE_VOICE_OUTPUT
+        value: "false" # Disabled server-side (voice processing runs entirely in the browser)
+      - key: LOG_LEVEL
+        value: INFO

@@ -16,5 +16,9 @@ SpeechRecognition>=3.10.0         # Speech-to-text
 gTTS>=2.3.0                       # Text-to-speech
 pyaudio>=0.2.13                   # Audio device interface (optional for voice)
 
+# Web Server & Deployment
+flask>=3.0.0
+gunicorn>=21.2.0
+
 # Type Checking (Development)
-typing-extensions>=4.7.0          # Advanced type hints
+typing-extensions>=4.7.0          # Advanced type hints
