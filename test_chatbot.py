@@ -7,6 +7,18 @@ import os
 import sys
 from pathlib import Path
 
+# Reconfigure stdout/stderr to UTF-8 with replacement to avoid encoding errors on Windows
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+if hasattr(sys.stderr, "reconfigure"):
+    try:
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 # Set working directory
 os.chdir(Path(__file__).parent)
 

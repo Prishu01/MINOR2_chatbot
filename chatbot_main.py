@@ -5,7 +5,21 @@ Orchestrates RAG retrieval, LLM generation, and voice I/O.
 """
 
 # Load environment variables FIRST, before any other imports
+import sys
 from dotenv import load_dotenv
+
+# Reconfigure stdout/stderr to UTF-8 with replacement to avoid encoding errors on Windows
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+if hasattr(sys.stderr, "reconfigure"):
+    try:
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 load_dotenv()
 
 import logging
